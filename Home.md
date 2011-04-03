@@ -11,12 +11,60 @@ The terminating condition so that the optimal cluster configuration is when the 
 ##Math
 Mathematically, the following tries to explain the concept of K Mean Clustering:
 
------
+***
+
 The RSS of a single cluster (\(RSS_k\)) represents the inter-cluster distance. The RSS of _k_ cluster is calculated as follows:
-\[RSS_k = \sum_{i=1}^n |centroid_k-point_i|^2 \]
+\[RSS_k = \sum_{i=1}^i |centroid_k-point_i|^2 \]
 
 The total RSS of all the clusters (\(RSS_\textrm{total}\)) represents the total inter-cluster distance. The total RSS is calculated as follows:
-\[RSS_\textrm{total} = \sum_{i=1}^k RSS_k \]
+\[RSS_\textrm{total} = \sum_{k=1}^k RSS_k \]
+
+Each \(point_i\) is assigned to the closest centorid, therefore the \(RSS_\textrm{total}\) is always decreasing on each iteration as all the clusters are becoming more compact. Even though the \(RSS_\textrm{total}\) is always decreasing the individual \(RSS_k\) can increase and decrease as new clusters gain and lose \(points_i\).
+
+Globally the differences of distances of a \(point_i\) moving from \(cluster_j\) to \(cluster_k\) is such that:
+
+***
+
+Functions to describe values:
+\[distance(i, k) = distance\ of\ points_i\ to\ centroid_k\]
+\[centroidMovement(k) = movement\ distance\ of\ centroid_k's\ to\ new\ location\]
+
+***
+
+Distance of point to centroid. The centroid is moving to a new location.
+\[d_1 = distance(1, 1)\]
+\[d_2 = distance(1, 2)\]
+\[m = centroidMovement(1)\]
+
+***
+
+Established due to point choosing closest centroid
+\[d_1 < d_2\]
+
+***
+
+When new centroid location is applied, the distance updates
+\[d_2 < m + d_1\]
+
+***
+
+The distance differences of before and after point switched centroid
+\[oldDiff = d_2 - d_1\]
+\[newDiff = d_2 - (m + d_1)\]
+
+***
+
+New difference is less then old difference due to point switching centroid
+\[newDiff < oldDiff\]
+
+***
+
+*Therefore the action of switching centroids is always reducing the difference between clusters, such that the \(RSS_\textrm{total}\) is reduced by the \(Intra-Reduction\) every iteration.*
+\[Intra-Reduction = \sum_{k=1}^k oldDiff(point_i) - newDiff(point_i)\]
+
+***
+
+If no points are switching centroids then the \(Intra-Reduction\) is 0, thus no change in the \(RSS_\textrm{total}\) is seen which results in the optimal cluster configuration. 
 
 #Features
 * Able to specify the number of random data points (normal distribution).
