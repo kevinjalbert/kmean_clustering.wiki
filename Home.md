@@ -26,15 +26,15 @@ Globally the differences of distances of a \(point_i\) moving from \(cluster_j\)
 ***
 
 Functions to describe values:
-\[distance(i, k) = distance\ of\ points_i\ to\ centroid_k\]
-\[centroidMovement(k) = movement\ distance\ of\ centroid_k's\ to\ new\ location\]
+\[distance(point_i, centroid_k) = distance\ of\ point_i\ to\ centroid_k\]
+\[centroidMovement(centroid_k) = movement\ distance\ of\ centroid_k's\ to\ new\ location\]
 
 ***
 
 Distance of point to centroid. The centroid is moving to a new location.
-\[d_1 = distance(1, 1)\]
-\[d_2 = distance(1, 2)\]
-\[m = centroidMovement(1)\]
+\[d_1 = distance(point_i, centroid_j)\]
+\[d_2 = distance(point_i, centroid_k)\]
+\[m = centroidMovement(centroid_j)\]
 
 ***
 
@@ -59,12 +59,12 @@ New difference is less then old difference due to point switching centroid
 
 ***
 
-*Therefore the action of switching centroids is always reducing the difference between clusters, such that the \(RSS_\textrm{total}\) is reduced by the \(Intra-Reduction\) every iteration.*
-\[Intra-Reduction = \sum_{k=1}^k oldDiff(point_i) - newDiff(point_i)\]
+*Therefore the action of switching centroids is always reducing the difference between clusters, such that the \(RSS_\textrm{total}\) is reduced by the \(Intra\mbox{-}Reduction\) every iteration.*
+\[Intra\mbox{-}Reduction = \sum_{k=1}^k oldDiff(point_i) - newDiff(point_i)\]
 
 ***
 
-If no points are switching centroids then the \(Intra-Reduction\) is 0, thus no change in the \(RSS_\textrm{total}\) is seen which results in the optimal cluster configuration. 
+If no points are switching centroids then the \(Intra\mbox{-}Reduction\) is 0, thus no change in the \(RSS_\textrm{total}\) is seen which results in the optimal cluster configuration. 
 
 #Features
 * Able to specify the number of random data points (normal distribution).
