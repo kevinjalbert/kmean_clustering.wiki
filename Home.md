@@ -1,14 +1,14 @@
-#Purpose
+# Purpose
 The [K-Means Clustering](http://en.wikipedia.org/wiki/K-means_clustering "K-Means Clustering") algorithm is implemented in this program. A set of random points are generated and are clustered into K means, the clusters are progressively refined until the optimal clusters are found.
 
-#Background
+# Background
 A set of random data points are present in a 2-D space. The purpose of K Mean Clustering is to assign each data point a cluster identifier, this results in _k_ clusters for all the data points. To perform this clustering, a set of _k_ centroids are placed randomly into to the 2-D space. The centroids are just unique points that represent the mean location of their cluster.
 
 A cluster is formed by assigning a data point to the closest centroid. The initial centroid locations may not be in the optimal location based on the cluster, and so the centroid will move to the mean location of their cluster (which might be a new location). The movement of cendroids can cause the data points to switch their cluster identification because of the new location of the closer cluster. The centroid move to adjust the clusters so that no more movement is found, eventually the clusters are in an optimal configuration.
 
 The terminating condition so that the optimal cluster configuration is when the total Residual Sum of Squares (\(RSS_\textrm{total})\) stops changing. The individual (\(RSS_k)\) of a cluster represents how tightly fitted the cluster is by measuring the total inter-cluster distance. By globally minimizing the inter-cluster distances the clusters are as compact as can be. Thus, by moving the centroids to the mean location of their cluster, the RSS value will always decrease due by compacting the cluster (the sum of the point to centroid distance shrinks). When the RSS value stops changing then the centroids are not moving, which means the clusters are not compacting anymore.
 
-##Math
+## Math
 Mathematically, the following tries to explain the concept of K Mean Clustering:
 
 ***
@@ -66,14 +66,14 @@ New difference is less then old difference due to point switching centroid
 
 If no points are switching centroids then the \(Intra\mbox{-}Reduction\) is 0, thus no change in the \(RSS_\textrm{total}\) is seen which results in the optimal cluster configuration. 
 
-#Features
+# Features
 * Able to specify the number of random data points (normal distribution).
 * Able to specify the number of clusters.
 * Visualization of the clusters.
 * Visualization of convergence of the cluster, using the Residual Sum of Squares (RSS) measure.
 * _All options and features are found in the [[Options]] page_
 
-#Algorithm
+# Algorithm
 The pseudo code of the K Mean Clustering algorithm is shown in the following code segment:
 
 ```python
